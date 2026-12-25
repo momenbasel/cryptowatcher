@@ -39,11 +39,12 @@ export default function Header({ sidebarCollapsed, onToggleSidebar }: HeaderProp
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/5 bg-surface-950/80 px-6 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/5 bg-surface-950/80 px-3 sm:px-6 backdrop-blur-xl">
         <div className="flex items-center gap-4">
           <button
+            aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={onToggleSidebar}
-            className="rounded-lg p-2 text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+            className="hidden md:block rounded-lg p-2 text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
           >
             {sidebarCollapsed ? (
               <PanelLeft className="h-5 w-5" />
@@ -53,11 +54,12 @@ export default function Header({ sidebarCollapsed, onToggleSidebar }: HeaderProp
           </button>
 
           <button
+            aria-label="Search coins"
             onClick={() => setSearchOpen(true)}
             className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-400 transition-all hover:border-white/20 hover:bg-white/10"
           >
             <Search className="h-4 w-4" />
-            <span className="hidden sm:inline">Search coins...</span>
+            <span>Search coins</span>
             <kbd className="hidden rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500 sm:inline">
               {navigator.platform.includes('Mac') ? '\u2318' : 'Ctrl'}K
             </kbd>
@@ -99,6 +101,7 @@ export default function Header({ sidebarCollapsed, onToggleSidebar }: HeaderProp
           </div>
 
           <button
+            aria-label="Toggle theme"
             onClick={toggleTheme}
             className="rounded-lg p-2 text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
           >

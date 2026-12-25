@@ -9,7 +9,7 @@ Real-time cryptocurrency market intelligence platform built with React, TypeScri
 - **Real-Time Market Data** - Live prices, market caps, and volume data for thousands of cryptocurrencies
 - **Interactive Charts** - Historical price charts with multiple timeframes (24H, 7D, 30D, 90D, 1Y, All)
 - **Portfolio Tracker** - Track your holdings with real-time P&L calculations and allocation breakdown
-- **Watchlist** - Star your favorite coins for quick access
+- **Watchlist** - Fetch saved coins by ID regardless of market rank. Page through 50 at a time and retry or remove unavailable entries.
 - **Price Alerts** - Set custom price alerts with above/below conditions
 - **Market Intelligence** - Top gainers/losers, trending coins, and market dominance analysis
 - **Global Search** - Instant search with keyboard shortcut (Cmd+K / Ctrl+K)

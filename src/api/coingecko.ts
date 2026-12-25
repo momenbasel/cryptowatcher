@@ -39,11 +39,14 @@ export function getMarkets(
   currency: Currency = 'usd',
   page: number = 1,
   perPage: number = 50,
-  sparkline: boolean = true
+  sparkline: boolean = true,
+  ids?: string[]
 ): Promise<CoinMarket[]> {
+  if (ids?.length === 0) return Promise.resolve([])
   return fetchApi<CoinMarket[]>('/coins/markets', {
     vs_currency: currency,
     order: 'market_cap_desc',
+    ...(ids && { ids: ids.join(',') }),
     per_page: perPage.toString(),
     page: page.toString(),
     sparkline: sparkline.toString(),

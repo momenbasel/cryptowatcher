@@ -13,3 +13,15 @@ export function useMarketData(page: number = 1, perPage: number = 50) {
     placeholderData: (prev) => prev,
   })
 }
+
+export function useWatchlistMarkets(ids: string[]) {
+  const currency = useSettingsStore((s) => s.currency)
+
+  return useQuery({
+    queryKey: ['watchlist', currency, ids],
+    queryFn: () => getMarkets(currency, 1, ids.length, true, ids),
+    enabled: ids.length > 0,
+    refetchInterval: 60_000,
+    staleTime: 30_000,
+  })
+}
